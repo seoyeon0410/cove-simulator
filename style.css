@@ -83,7 +83,7 @@ kbd{background:var(--ctl);border-radius:var(--r-xs);padding:0 5px;font:inherit;f
 #drop.show{display:flex}
 
 /* 타임라인 */
-footer{position:relative;height:var(--tl-h,160px);background:var(--panel);display:flex;flex-direction:column;flex:none;margin:10px;border-radius:var(--r-panel);overflow:hidden}
+footer{position:relative;height:var(--tl-h,210px);background:var(--panel);display:flex;flex-direction:column;flex:none;margin:10px;border-radius:var(--r-panel);overflow:hidden}
 #transport{display:flex;align-items:center;gap:6px;padding:10px 14px}
 #transport .check{margin:0 8px}
 #timeLabel{min-width:110px;text-align:center}
@@ -124,7 +124,7 @@ progress::-webkit-progress-value{background:var(--accent-fill)}
 #viewWrap{background:#e9e3d8}
 
 /* 레이아웃: 뷰포트가 왼쪽 세로 전체를 차지하고, 오른쪽에 패널 두 개와 그 아래 타임라인이 놓인다 */
-body{display:grid;grid-template-columns:minmax(0,46fr) minmax(190px,27fr) minmax(210px,27fr);grid-template-rows:auto minmax(0,1fr) var(--tl-h,160px);gap:10px;padding:0 10px 10px}
+body{display:grid;grid-template-columns:minmax(0,46fr) minmax(190px,27fr) minmax(210px,27fr);grid-template-rows:auto minmax(0,1fr) var(--tl-h,210px);gap:10px;padding:0 10px 10px}
 header{grid-column:1/-1;margin:0 -10px}
 main{display:contents}
 #viewWrap{grid-column:1;grid-row:2/4;margin:0}
@@ -697,7 +697,7 @@ header{flex-wrap:wrap;row-gap:6px}
   header{order:0;margin:0 -8px;padding:8px 10px}
   #viewWrap{order:1;flex:none;height:min(48vh,520px);min-height:240px;margin:0}
   footer{order:9;flex:none;height:auto;margin:0}
-  footer #tl{flex:none;height:max(120px,calc(var(--tl-h,160px) - 44px))}   /* 재생 줄이 두 줄이 돼도 타임라인 칸 높이는 그대로 (높이 조절 손잡이도 그대로 동작) */
+  footer #tl{flex:none;height:max(120px,calc(var(--tl-h,210px) - 44px))}   /* 재생 줄이 두 줄이 돼도 타임라인 칸 높이는 그대로 (높이 조절 손잡이도 그대로 동작) */
   body.tl-collapsed footer{height:32px}
   #left{order:2;flex:none;width:auto;overflow:visible}
   #right{order:3;flex:none;width:auto;overflow:visible}
@@ -784,7 +784,7 @@ html.noview #holdBar[hidden]{display:none}
 html.noview #situation:not(#vpActions #situation){display:none}
 /* 넓은 화면: 위쪽 띠(센서·단계) → 목록 → 타임라인을 한 줄로 쌓는다 (편집 패널은 숨김) */
 @media (min-width:701px){
-  html.noview body{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto minmax(0,1fr) var(--tl-h,160px)}
+  html.noview body{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto minmax(0,1fr) var(--tl-h,210px)}
   html.noview body.tl-collapsed{grid-template-rows:auto auto minmax(0,1fr) 32px}
   html.noview #viewWrap{grid-column:1;grid-row:2}
   html.noview #left{grid-column:1;grid-row:3}

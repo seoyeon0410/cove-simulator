@@ -2413,9 +2413,9 @@ $('#btnOpen').onclick = () => $('#fileGlb').click();
   document.addEventListener('toggle', fit, true); document.addEventListener('click', () => setTimeout(fit, 320), true);
   window.addEventListener('resize', fit); setInterval(fit, 1000); setTimeout(fit, 500);
 }
-// 타임라인 높이 조절: 손잡이를 위아래로 끌면 높이가 바뀌고(90~480px) 값은 기억한다. 더블클릭하면 기본(160px)
+// 타임라인 높이 조절: 손잡이를 위아래로 끌면 높이가 바뀌고(90~480px) 값은 기억한다. 더블클릭하면 기본(210px)
 {
-  const h = $('#tlResize'), MIN = 90, MAX = 480, DEF = 160;
+  const h = $('#tlResize'), MIN = 90, MAX = 480, DEF = 210;
   const set = (v) => { v = Math.round(Math.max(MIN, Math.min(MAX, v))); document.documentElement.style.setProperty('--tl-h', v + 'px'); try { localStorage.setItem('cove-tl-h', String(v)); } catch { /* 무시 */ } return v; };
   try { const v = +localStorage.getItem('cove-tl-h'); if (v) set(v); } catch { /* 무시 */ }
   let y0 = 0, h0 = 0;
