@@ -1700,15 +1700,19 @@ const PAD = 12;
 const t2x = (t) => TL.LW + PAD + t * TL.pps - TL.sx;
 const x2t = (x) => (x - TL.LW - PAD + TL.sx) / TL.pps;
 
+const eyeIcons = new Map();                                            // 타임라인용 눈 그림 (표정·왼/오른쪽마다 한 번만 그려 둔다)
+function eyeIcon(name, side) {
+  const key = `${name}/${side}`;
+  if (!eyeIcons.has(key)) { const c = document.createElement('canvas'); c.width = c.height = 64; drawPattern(c, eyeRows(name, side, 0)); eyeIcons.set(key, c); }
+  return eyeIcons.get(key);
+}
+const eyeName = (k) => (k.eL || k.eR ? `왼 ${k.eL || k.e} · 오 ${k.eR || k.e}` : k.e);
+
 function drawTL() {
   if (!S.model || !TL.w) return;
   if (TL.fit) { TL.pps = Math.max(2, (TL.w - TL.LW - PAD * 2) / Math.max(0.1, curClip().duration)); TL.sx = 0; $('#zoom').value = TL.pps; }
-  {                                                                      // 단계 이름이 자기 칸에 다 안 들어가면(전체를 한 화면에 맞춘 좁은 칸) 이름을 세 줄로 엇갈려 쓴다
-    const mk = curClip().markers || [], dur = curClip().duration;
-    ctx.font = `600 12px ${FONT}`;
-    TL.stagger = mk.some((m, i) => ctx.measureText(m.label).width + 12 > t2x(i + 1 < mk.length ? mk[i + 1].t : dur) - t2x(m.t) - 1);
-    TL.band = TL.stagger ? 3 * 16 + 4 : BAND;
-  }
+  TL.band = BAND;
+  TL.eyeH = Math.max(TL.RH, 44);
   const css = getComputedStyle(document.documentElement);
   const C = (n) => css.getPropertyValue(n).trim();
   const { LW, RH, w, h } = TL;
@@ -1719,7 +1723,7 @@ function drawTL() {
 
   // 클립 길이 밖 영역
   const endX = t2x(clip.duration);
-  ctx.fillStyle = '#0005'; ctx.fillRect(Math.max(endX, LW), RULER, w, h);
+  ctx.fillStyle = 'rgba(60,45,20,.08)'; ctx.fillRect(Math.max(endX, LW), RULER, w, h);
 
   // 행
   rows.forEach((idx, r) => {
@@ -1735,8 +1739,8 @@ function drawTL() {
       const l = Math.max(xa, LW), rr = Math.min(xb, w);
       if (rr > l) {                                   // 첫 키 ~ 마지막 키 구간
         ctx.beginPath(); ctx.rect(l, cy - (dense ? 5 : 1), rr - l, dense ? 10 : 2);
-        ctx.fillStyle = dense ? '#4c4739' : '#55503f'; ctx.fill();
-        if (dense) { ctx.fillStyle = 'rgba(239,217,174,.8)'; ctx.fillRect(l + 5, cy - 5, Math.max(0, rr - l - 10), 1); }
+        ctx.fillStyle = dense ? '#e3d3ac' : '#cdc3a8'; ctx.fill();
+        if (dense) { ctx.fillStyle = 'rgba(138,99,24,.8)'; ctx.fillRect(l + 5, cy - 5, Math.max(0, rr - l - 10), 1); }
       }
       keys.forEach((k) => {
         const x = t2x(k.t);
@@ -1745,43 +1749,44 @@ function drawTL() {
         if (dense && !sel && !now) return;            // 촘촘할 땐 선택한 키와 현재 키만 마름모로
         const r = sel || now ? 6 : 4.5;
         ctx.beginPath(); ctx.moveTo(x, cy - r); ctx.lineTo(x + r, cy); ctx.lineTo(x, cy + r); ctx.lineTo(x - r, cy); ctx.closePath();
-        ctx.fillStyle = sel ? '#fff' : (now ? C('--accent') : '#d9d2c4'); ctx.fill();
+        ctx.fillStyle = sel ? '#fff' : (now ? C('--accent') : '#8a806c'); ctx.fill();
         if (sel) { ctx.strokeStyle = C('--accent'); ctx.lineWidth = 2; ctx.stroke(); }
       });
       const hk = TL.hover;                              // 마우스가 올라간 키: 빛 번짐 + 큰 마름모 + 시간 표시
       if (hk && keys.includes(hk)) {
         const x = t2x(hk.t);
         if (x >= LW - 8 && x <= w + 8) {
-          ctx.strokeStyle = 'rgba(239,217,174,.35)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x + 0.5, RULER); ctx.lineTo(x + 0.5, h); ctx.stroke();   // 같은 시간의 세로 안내선
+          ctx.strokeStyle = 'rgba(138,99,24,.35)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x + 0.5, RULER); ctx.lineTo(x + 0.5, h); ctx.stroke();   // 같은 시간의 세로 안내선
           const g = ctx.createRadialGradient(x, cy, 0, x, cy, 18);
-          g.addColorStop(0, 'rgba(239,217,174,.75)'); g.addColorStop(0.45, 'rgba(239,217,174,.28)'); g.addColorStop(1, 'rgba(239,217,174,0)');
+          g.addColorStop(0, 'rgba(138,99,24,.75)'); g.addColorStop(0.45, 'rgba(138,99,24,.28)'); g.addColorStop(1, 'rgba(138,99,24,0)');
           ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, cy, 18, 0, Math.PI * 2); ctx.fill();
           ctx.beginPath(); ctx.moveTo(x, cy - 7.5); ctx.lineTo(x + 7.5, cy); ctx.lineTo(x, cy + 7.5); ctx.lineTo(x - 7.5, cy); ctx.closePath();
           ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = C('--accent'); ctx.lineWidth = 2; ctx.stroke();
           const label = `${hk.t.toFixed(2)}초`; ctx.font = `600 11px ${FONT}`; ctx.textBaseline = 'middle';
           const tw = ctx.measureText(label).width + 12, lx = Math.min(Math.max(x - tw / 2, LW + 2), w - tw - 2), ly = cy - 22;
-          ctx.fillStyle = 'rgba(20,20,19,.92)'; ctx.fillRect(lx, ly - 9, tw, 18);
+          ctx.fillStyle = 'rgba(255,253,249,.96)'; ctx.fillRect(lx, ly - 9, tw, 18);
           ctx.fillStyle = C('--accent'); ctx.fillText(label, lx + 6, ly);
         }
       }
     }
   });
 
-  // 눈 행(키는 표정 블록으로 표시)
+  // 눈 행: 표정마다 로봇 눈 화면(검은 칸)에 눈 그림. 칸이 좁으면 눈 하나만, 더 좁으면 빈 칸 (이름은 마우스를 올리면 보인다)
   {
-    const y = RULER + rows.length * RH - TL.sy;
-    if (y + RH >= RULER && y <= h) {
-      ctx.fillStyle = C('--row2'); ctx.fillRect(LW, y, w - LW, RH);
+    const y = RULER + rows.length * RH - TL.sy, EH = TL.eyeH;
+    if (y + EH >= RULER && y <= h) {
+      ctx.fillStyle = C('--row2'); ctx.fillRect(LW, y, w - LW, EH);
       (clip.eyes || []).forEach((k, i, arr) => {
         const x0 = t2x(k.t), x1 = t2x(i + 1 < arr.length ? arr[i + 1].t : clip.duration);
         if (x1 < LW || x0 > w) return;
-        const l = Math.max(x0, LW);
-        ctx.fillStyle = '#3a3428'; ctx.fillRect(l, y + 4, Math.max(2, x1 - l - 1), RH - 8);
-        ctx.fillStyle = C('--accent'); ctx.fillRect(l, y + 4, 2, RH - 8);
-        ctx.save(); ctx.beginPath(); ctx.rect(l, y, Math.max(2, x1 - l - 1), RH); ctx.clip();
-        ctx.fillStyle = C('--text'); ctx.font = `12px ${FONT}`; ctx.textBaseline = 'middle';
-        ctx.fillText((k.eL || k.eR ? `왼 ${k.eL || k.e} · 오 ${k.eR || k.e}` : k.e) + ((k.gx || k.gy) ? ` (${k.gx || 0},${k.gy || 0})` : ''), l + 6, y + RH / 2);
-        ctx.restore();
+        const l = Math.max(x0, LW) + 1, bw = x1 - l - 1;
+        if (bw < 1) return;
+        ctx.fillStyle = '#17171a'; ctx.beginPath(); ctx.roundRect(l, y + 4, bw, EH - 8, Math.min(5, bw / 2)); ctx.fill();
+        const sides = bw >= 48 ? [0, 1] : [0];                          // 두 눈이 알아볼 크기로 들어가면 둘 다
+        const size = Math.min(34, EH - 10, (bw - 2 * (sides.length - 1)) / sides.length);
+        if (size < 10) return;
+        const left = l + (bw - sides.length * size - (sides.length - 1) * 2) / 2;
+        sides.forEach((side, n) => ctx.drawImage(eyeIcon((side ? k.eR : k.eL) || k.e, side), left + n * (size + 2), y + (EH - size) / 2, size, size));
       });
     }
   }
@@ -1793,7 +1798,7 @@ function drawTL() {
   ctx.font = `12px ${FONT}`; ctx.textBaseline = 'middle';
   const t0 = Math.max(0, Math.floor(x2t(LW) / major) * major), t1 = x2t(w);
   if (TL.pps / f >= 6) {
-    ctx.strokeStyle = '#3a3834'; ctx.beginPath();
+    ctx.strokeStyle = '#d5cebf'; ctx.beginPath();
     for (let fr = Math.floor(x2t(LW) * f); fr / f <= t1; fr++) {
       const x = Math.round(t2x(fr / f)) + 0.5;
       if (x < LW) continue; ctx.moveTo(x, RUL - 5); ctx.lineTo(x, RUL);
@@ -1803,7 +1808,7 @@ function drawTL() {
   for (let t = t0; t <= t1; t += major) {
     const x = Math.round(t2x(t)) + 0.5;
     if (x < LW) continue;
-    ctx.strokeStyle = '#5a564e'; ctx.beginPath(); ctx.moveTo(x, RUL - 12); ctx.lineTo(x, h); ctx.globalAlpha = 0.35; ctx.stroke(); ctx.globalAlpha = 1;
+    ctx.strokeStyle = C('--muted'); ctx.beginPath(); ctx.moveTo(x, RUL - 12); ctx.lineTo(x, h); ctx.globalAlpha = 0.35; ctx.stroke(); ctx.globalAlpha = 1;
     ctx.fillStyle = C('--dim'); ctx.fillText(t.toFixed(major < 1 ? 2 : 0) + 's', x + 4, 9);
   }
   // 장면 구간: 눈금 아래 띠로 표시하고 현재 장면을 강조한다
@@ -1814,32 +1819,18 @@ function drawTL() {
     const cur = S.time >= m.t - 1e-6 && (i + 1 >= marks.length || S.time < marks[i + 1].t - 1e-6);
     const l = Math.max(x0, LW);
     const BH = bandH();
-    ctx.fillStyle = cur ? '#4a4234' : (i % 2 ? '#201f1d' : '#191917'); ctx.fillRect(l, RUL, x1 - l - 1, BH - 2);
+    ctx.fillStyle = cur ? '#f1e1b8' : (i % 2 ? '#f0ece3' : '#f7f4ed'); ctx.fillRect(l, RUL, x1 - l - 1, BH - 2);
     if (cur) { ctx.fillStyle = C('--accent'); ctx.fillRect(l, RUL, x1 - l - 1, 2); }
-    ctx.save(); ctx.beginPath(); ctx.rect(LW, RUL, w - LW, BH); ctx.clip();
-    ctx.fillStyle = cur ? '#fff' : C('--text'); ctx.font = `${cur ? 700 : 500} 12px ${FONT}`; ctx.textBaseline = 'middle';
-    if (!TL.stagger) ctx.fillText(m.label, l + 6, RUL + BH / 2 - 0.5);
-    ctx.restore();
-    if (x0 >= LW) { ctx.strokeStyle = '#5a564e'; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(Math.round(x0) + 0.5, RULER); ctx.lineTo(Math.round(x0) + 0.5, h); ctx.stroke(); ctx.setLineDash([]); }
+    const bw = x1 - l - 1, num = String(i + 1);
+    ctx.textBaseline = 'middle'; ctx.fillStyle = C('--text'); ctx.font = `${cur ? 700 : 500} 12px ${FONT}`;
+    const full = `${num}  ${m.label}`;
+    if (ctx.measureText(full).width + 12 <= bw) ctx.fillText(full, l + 6, RUL + BH / 2);
+    else if (ctx.measureText(num).width + 4 <= bw) { ctx.textAlign = 'center'; ctx.fillText(num, l + bw / 2, RUL + BH / 2); ctx.textAlign = 'start'; }
+    if (x0 >= LW) { ctx.strokeStyle = C('--muted'); ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(Math.round(x0) + 0.5, RULER + rows.length * RH - TL.sy + TL.eyeH); ctx.lineTo(Math.round(x0) + 0.5, h); ctx.stroke(); ctx.setLineDash([]); }
   });
 
-  if (TL.stagger) {                                                      // 세 줄로 엇갈린 단계 이름: 뒤 단계의 칸에 가려지지 않게 칸을 다 그린 뒤에 쓴다. 같은 줄의 다음 단계가 시작하기 전까지 쓰고, 넘치면 …로 줄인다
-    ctx.save(); ctx.beginPath(); ctx.rect(LW, RUL, w - LW, bandH()); ctx.clip(); ctx.textBaseline = 'middle';
-    marks.forEach((m, i) => {
-      const x0 = t2x(m.t), x1 = t2x(i + 1 < marks.length ? marks[i + 1].t : clip.duration);
-      if (x1 < LW || x0 > w) return;
-      const cur = S.time >= m.t - 1e-6 && (i + 1 >= marks.length || S.time < marks[i + 1].t - 1e-6);
-      const tx = Math.max(x0, LW) + 5, nx = i + 3 < marks.length ? t2x(marks[i + 3].t) : w, maxW = nx - tx - 6;
-      ctx.fillStyle = cur ? '#fff' : C('--text'); ctx.font = `${cur ? 700 : 500} 12px ${FONT}`;
-      let s = `${i + 1} ${m.label}`;
-      if (ctx.measureText(s).width > maxW) { while (s.length > 2 && ctx.measureText(s + '…').width > maxW) s = s.slice(0, -1); s += '…'; }
-      ctx.fillText(s, tx, RUL + 2 + (i % 3) * 16 + 8);
-    });
-    ctx.restore();
-  }
-
   // 길이 끝 선
-  ctx.strokeStyle = '#8a8579'; ctx.globalAlpha = 0.9; ctx.beginPath(); ctx.moveTo(endX + 0.5, RULER); ctx.lineTo(endX + 0.5, h); ctx.stroke(); ctx.globalAlpha = 1;
+  ctx.strokeStyle = C('--dim'); ctx.globalAlpha = 0.9; ctx.beginPath(); ctx.moveTo(endX + 0.5, RULER); ctx.lineTo(endX + 0.5, h); ctx.stroke(); ctx.globalAlpha = 1;
 
   // 라벨 열
   ctx.fillStyle = C('--panel'); ctx.fillRect(0, 0, LW, h);
@@ -1851,20 +1842,20 @@ function drawTL() {
     const sel = idx === S.idxOf.get(S.sel);
     ctx.fillStyle = sel ? C('--rowsel') : (r % 2 ? C('--row1') : C('--row2')); ctx.fillRect(0, y, LW, RH);
     const has = (clip.tracks[idx] || []).length;
-    ctx.fillStyle = has ? C('--key') : '#5a564e'; ctx.beginPath(); ctx.arc(12, y + RH / 2, 3.5, 0, 7); ctx.fill();
-    ctx.fillStyle = sel ? '#fff' : C('--text'); ctx.font = `12.5px ${FONT}`;
+    ctx.fillStyle = has ? C('--key') : C('--muted'); ctx.beginPath(); ctx.arc(12, y + RH / 2, 3.5, 0, 7); ctx.fill();
+    ctx.fillStyle = C('--text'); ctx.font = `12.5px ${FONT}`;
     ctx.fillText(nodeName(idx), 24, y + RH / 2, LW - 30);
   });
   {
     const y = RULER + rows.length * RH - TL.sy;
-    if (y + RH >= RULER && y <= h) {
-      ctx.fillStyle = C('--row2'); ctx.fillRect(0, y, LW, RH);
-      ctx.fillStyle = (clip.eyes || []).length ? C('--key') : '#5a564e'; ctx.beginPath(); ctx.arc(12, y + RH / 2, 3.5, 0, 7); ctx.fill();
-      ctx.fillStyle = C('--text'); ctx.font = `12.5px ${FONT}`; ctx.textBaseline = 'middle'; ctx.fillText('눈 (8×8 도트)', 24, y + RH / 2, LW - 30);
+    if (y + TL.eyeH >= RULER && y <= h) {
+      ctx.fillStyle = C('--row2'); ctx.fillRect(0, y, LW, TL.eyeH);
+      ctx.fillStyle = (clip.eyes || []).length ? C('--key') : C('--muted'); ctx.beginPath(); ctx.arc(12, y + TL.eyeH / 2, 3.5, 0, 7); ctx.fill();
+      ctx.fillStyle = C('--text'); ctx.font = `12.5px ${FONT}`; ctx.textBaseline = 'middle'; ctx.fillText('눈 표정', 24, y + TL.eyeH / 2, LW - 30);
     }
   }
   ctx.fillStyle = C('--panel'); ctx.fillRect(0, 0, LW, RULER);
-  if (marks.length) { ctx.fillStyle = C('--dim'); ctx.font = `12px ${FONT}`; ctx.textBaseline = 'middle'; ctx.fillText('장면', 12, RUL + bandH() / 2); }
+  if (marks.length) { ctx.fillStyle = C('--dim'); ctx.font = `12px ${FONT}`; ctx.textBaseline = 'middle'; ctx.fillText('단계', 12, RUL + bandH() / 2); }
 
   // 눈 그림을 끌어 놓을 위치 표시
   if (TL.dropT != null) { const dx = t2x(TL.dropT); ctx.strokeStyle = C('--accent'); ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.moveTo(dx, 0); ctx.lineTo(dx, h); ctx.stroke(); ctx.setLineDash([]); }
@@ -1918,6 +1909,13 @@ tlc.addEventListener('pointermove', (e) => {
   if (!TL.drag) {
     const rect = tlc.getBoundingClientRect(), x = e.clientX - rect.left, y = e.clientY - rect.top;
     const hit = x >= TL.LW && y >= tlTop() ? tlHit(x, y) : {};
+    const t = x2t(x), at = (list) => [...(list || [])].reverse().find((k) => k.t <= t + 1e-6);
+    let tip = '';
+    if (x >= TL.LW && t >= 0 && t <= curClip().duration) {
+      if (y >= TL.RULER && y < tlTop()) tip = at(curClip().markers)?.label || '';
+      else if (eyeRowAt(y)) { const k = at(curClip().eyes); tip = k ? eyeName(k) : ''; }
+    }
+    if (tlc.title !== tip) tlc.title = tip;
     const next = hit.key || null;
     tlc.style.cursor = next ? 'pointer' : (x >= TL.LW && y < TL.RULER ? 'ew-resize' : 'default');
     if (next !== TL.hover) { TL.hover = next; drawTL(); }
@@ -1959,7 +1957,7 @@ tlc.addEventListener('wheel', (e) => {
   } else if (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
     if (!TL.fit) TL.sx = Math.max(0, TL.sx + (e.deltaX || e.deltaY));
   } else {
-    const max = Math.max(0, (tlRows().length + 1) * TL.RH - (TL.h - tlTop()));
+    const max = Math.max(0, tlRows().length * TL.RH + (TL.eyeH || TL.RH) - (TL.h - tlTop()));
     TL.sy = Math.max(0, Math.min(max, TL.sy + e.deltaY));
   }
   drawTL();
@@ -2231,7 +2229,7 @@ const eyeDock = initEyeDock({
   toast,
 });
 // 타임라인의 눈 줄에 눈 그림을 끌어 놓으면 그 시간(0.1초 단위)부터 바뀐다
-const eyeRowAt = (y) => { const top = tlTop() + tlRows().length * TL.RH - TL.sy; return y >= top && y < top + TL.RH; };
+const eyeRowAt = (y) => { const top = tlTop() + tlRows().length * TL.RH - TL.sy; return y >= top && y < top + (TL.eyeH || TL.RH); };
 tlc.addEventListener('dragover', (e) => {
   if (!e.dataTransfer.types.includes(EYE_MIME)) return;
   const r = tlc.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
@@ -2588,48 +2586,6 @@ addEventListener('keydown', (e) => {
   }
 });
 
-/* 단계 넘기기 패널(#vpActions): 빈 곳이나 '2 / 6 단계' 글자를 끌어서 옮기고, 오른쪽 아래 손잡이를 끌어서 크기를 바꾼다(더블클릭하면 처음 크기). 위치·크기는 기억한다 */
-(() => {
-  const box = $('#vpActions'), wrap = $('#viewWrap'); if (!box || !wrap) return;
-  const KEY = 'cove-vp-pos', SKEY = 'cove-vp-scale';
-  let sc = 1; try { sc = Math.max(0.7, Math.min(2.2, +localStorage.getItem(SKEY) || 1)); } catch { /* 무시 */ }
-  const grip = document.createElement('div'); grip.className = 'sb-grip vp-grip'; grip.title = '끌어서 크기 조절 · 더블클릭하면 처음 크기'; box.appendChild(grip);
-  const clamp = () => {                                               // 화면 밖으로 나가지 않게 (크기를 키운 것까지 포함해 실제 보이는 크기로 맞춘다)
-    if (!box.style.left) return;
-    const r = box.getBoundingClientRect(), w = wrap.getBoundingClientRect();
-    let x = parseFloat(box.style.left), y = parseFloat(box.style.top);
-    if (r.right > w.right - 4) x -= r.right - (w.right - 4);
-    if (r.left + (x - parseFloat(box.style.left)) < w.left + 4) x = 4;
-    if (r.bottom > w.bottom - 4) y -= r.bottom - (w.bottom - 4);
-    if (r.top + (y - parseFloat(box.style.top)) < w.top + 4) y = 4;
-    box.style.left = Math.max(4, x) + 'px'; box.style.top = Math.max(4, y) + 'px';
-  };
-  const put = (x, y) => { box.style.position = 'absolute'; box.style.margin = '0'; box.style.left = x + 'px'; box.style.top = y + 'px'; box.style.right = 'auto'; box.style.bottom = 'auto'; clamp(); };   // 끌기 전에는 아래 줄(#viewDock) 안에 놓여 있고, 끌면 뷰포트 좌표로 옮겨 간다
-  const pin = () => { if (box.style.left) return; const r = box.getBoundingClientRect(), w = wrap.getBoundingClientRect(); put(r.left - w.left, r.top - w.top); };
-  const applyScale = () => { box.style.transformOrigin = '0 0'; box.style.transform = sc === 1 ? '' : `scale(${sc})`; clamp(); };
-  try { const p = JSON.parse(localStorage.getItem(KEY) || 'null'); if (p) put(p.x, p.y); } catch { /* 무시 */ }
-  if (sc !== 1) requestAnimationFrame(() => { pin(); applyScale(); });   // 키운 크기는 뷰포트 좌표에 놓고 적용한다 (아래 줄 안에서는 늘어난 만큼 자리를 차지하지 않아서)
-  box.style.cursor = 'grab'; box.style.touchAction = 'none'; box.title = '끌어서 옮길 수 있어요 (오른쪽 아래 모서리로 크기 조절)';
-  let d = null;
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ x: parseFloat(box.style.left), y: parseFloat(box.style.top) })); localStorage.setItem(SKEY, String(sc)); } catch { /* 무시 */ } };
-  box.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('button')) return;                            // 버튼은 그대로 눌린다
-    pin();
-    const r = box.getBoundingClientRect(), w = wrap.getBoundingClientRect();
-    d = e.target === grip ? { mode: 'size', x0: e.clientX, w0: r.width, s0: sc } : { mode: 'move', dx: e.clientX - r.left, dy: e.clientY - r.top, ox: w.left, oy: w.top };
-    box.setPointerCapture(e.pointerId); if (d.mode === 'move') box.style.cursor = 'grabbing'; e.preventDefault();
-  });
-  box.addEventListener('pointermove', (e) => {
-    if (!d) return;
-    if (d.mode === 'move') put(e.clientX - d.ox - d.dx, e.clientY - d.oy - d.dy);
-    else { sc = Math.max(0.7, Math.min(2.2, d.s0 * (d.w0 + e.clientX - d.x0) / d.w0)); applyScale(); }
-  });
-  const end = () => { if (!d) return; d = null; box.style.cursor = 'grab'; save(); };
-  box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
-  grip.addEventListener('dblclick', (e) => { e.stopPropagation(); sc = 1; applyScale(); save(); });
-  const ro = new ResizeObserver(clamp); ro.observe(wrap); ro.observe(box);   // 화면 크기가 바뀌거나(폰·태블릿 배치 포함) 숨겨져 있던 패널이 나타나 크기가 생기면 다시 화면 안으로 맞춘다
-})();
-
 /* ───────────── 시작 ───────────── */
 initRobotPanel({ exportFiles: buildRobotExport });
 resizeView();
@@ -2699,44 +2655,4 @@ window.__cove = { S, exportGLB, getEyes: () => eyes, camera, orbit, THREE, rende
   mark();
   let was = false; try { was = localStorage.getItem(OPEN) === '1'; } catch { /* 무시 */ }
   if (was) { pop.hidden = false; btn.classList.add('on'); btn.setAttribute('aria-expanded', 'true'); }   // 열어 둔 채로 닫았으면 다시 열어 둔다 (처음 열 때 커서는 옮기지 않는다)
-})();
-
-/* 센서 창(#sensorBar): 빈 곳을 끌어서 옮기고, 오른쪽 아래 손잡이를 끌어서 크기를 바꾼다 (더블클릭하면 처음 크기·위치). 기억한다 */
-(() => {
-  const box = $('#sensorBar'), wrap = $('#viewWrap'); if (!box || !wrap) return;
-  const KEY = 'cove-sensor-box';
-  let x = null, y = null, s = 1;                                      // x, y: 뷰포트 안 왼쪽 위 좌표(없으면 CSS 기본 위치), s: 배율
-  const handle = document.createElement('div'); handle.className = 'sb-grip'; handle.title = '끌어서 크기 조절 · 더블클릭하면 처음 크기와 위치'; box.appendChild(handle);
-  box.style.transformOrigin = '0 0'; box.style.touchAction = 'none'; box.style.cursor = 'grab';
-  box.title = '끌어서 옮길 수 있어요 (오른쪽 아래 모서리로 크기 조절)';
-  const apply = () => {
-    box.style.transform = s === 1 ? '' : `scale(${s})`;
-    if (x == null) { box.style.position = ''; box.style.left = ''; box.style.top = ''; box.style.bottom = ''; return; }   // 처음 자리: 아래 줄(#viewDock) 안
-    const W = wrap.clientWidth, H = wrap.clientHeight, w = box.offsetWidth * s, h = box.offsetHeight * s;
-    x = Math.max(4, Math.min(W - w - 4, x)); y = Math.max(4, Math.min(H - h - 4, y));
-    box.style.position = 'absolute'; box.style.left = x + 'px'; box.style.top = y + 'px'; box.style.bottom = 'auto';
-  };
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ x, y, s })); } catch { /* 무시 */ } };
-  try { const p = JSON.parse(localStorage.getItem(KEY) || 'null'); if (p) { x = p.x; y = p.y; s = p.s || 1; } } catch { /* 무시 */ }
-  apply();
-  const pin = () => {                                                 // 처음 끌 때 CSS 기본 위치를 좌표로 바꿔 둔다
-    if (x != null) return; const r = box.getBoundingClientRect(), w = wrap.getBoundingClientRect(); x = r.left - w.left; y = r.top - w.top;
-  };
-  let d = null;
-  box.addEventListener('pointerdown', (e) => {
-    pin();
-    const r = box.getBoundingClientRect(), w = wrap.getBoundingClientRect();
-    d = e.target === handle ? { mode: 'size', x0: e.clientX, w0: r.width, s0: s } : { mode: 'move', dx: e.clientX - r.left, dy: e.clientY - r.top, ox: w.left, oy: w.top };
-    box.setPointerCapture(e.pointerId); if (d.mode === 'move') box.style.cursor = 'grabbing'; e.preventDefault();
-  });
-  box.addEventListener('pointermove', (e) => {
-    if (!d) return;
-    if (d.mode === 'move') { x = e.clientX - d.ox - d.dx; y = e.clientY - d.oy - d.dy; }
-    else s = Math.max(0.7, Math.min(2.5, d.s0 * (d.w0 + e.clientX - d.x0) / d.w0));
-    apply();
-  });
-  const end = () => { if (!d) return; d = null; box.style.cursor = 'grab'; save(); };
-  box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
-  box.addEventListener('dblclick', () => { x = y = null; s = 1; apply(); save(); });
-  new ResizeObserver(() => apply()).observe(wrap);                    // 3D 화면 크기가 바뀌면(폰·태블릿 배치 포함) 다시 화면 안으로 맞춘다
 })();

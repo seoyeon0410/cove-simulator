@@ -1,8 +1,9 @@
 :root{
-  --bg:#070707; --panel:#151514; --ctl:#242422; --ctl-hover:#30302d; --ctl-on:#45413a;
-  --view:#e9e3d8; --text:#f4efe6; --dim:#b4ad9f;
-  --key:#e6dfd2; --accent:#efd9ae;
-  --row1:#151514; --row2:#1b1b19; --rowsel:#34302a; --line:#2a2a27;
+  color-scheme:light;
+  --bg:#f4f1ea; --panel:#fffdf9; --ctl:#ebe7de; --ctl-hover:#e1dcd0; --ctl-on:#d6cfbf;
+  --view:#e9e3d8; --text:#25211b; --dim:#6b6457;
+  --key:#5c5344; --accent:#8a6318; --accent-fill:#efd9ae;   /* accent=글자·선, accent-fill=채움 */
+  --row1:#fffdf9; --row2:#f6f3ec; --rowsel:#f3e8cd; --line:#ddd7ca; --muted:#b3ab9a;
   --r-xs:0; --r-ctl:0; --r-box:0; --r-panel:0; --r-pill:0;   /* 라운드 없음 (점·슬라이더 손잡이만 원형) */
   --font:"Google Sans Flex","Noto Sans KR",sans-serif;
 }
@@ -19,14 +20,14 @@ button,select,input[type=number]{background:var(--ctl);color:var(--text);border:
 button{cursor:pointer;transition:background .12s}
 button:hover{background:var(--ctl-hover)}
 button:active{background:var(--ctl-on)}
-button.primary{background:var(--accent);color:#231b0c;font-weight:500}
-button.primary:hover{background:#f6e8c8}
-button.on{background:var(--accent);color:#231b0c}
+button.primary{background:var(--accent-fill);color:#231b0c;font-weight:500}
+button.primary:hover{background:#e6cd96}
+button.on{background:var(--accent-fill);color:#231b0c}
 button.wide{width:100%;margin-top:8px}
 select{appearance:none;width:100%;cursor:pointer;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23a8a195' stroke-width='1.4'/%3E%3C/svg%3E");
   background-repeat:no-repeat;background-position:right 10px center;padding-right:28px}
-select option{background:#242422}
+select option{background:#fffdf9}
 input[type=number]{width:100%;min-width:0;padding:4px 7px;background:var(--bg)}
 input:focus,select:focus{outline:none;box-shadow:inset 0 0 0 1px var(--accent)}
 button:focus-visible{outline:none;box-shadow:0 0 0 1px var(--accent)}
@@ -38,8 +39,8 @@ input[type=number]::-webkit-inner-spin-button{display:none}
 
 /* 슬라이더 */
 input[type=range]{appearance:none;background:transparent;width:90px;height:16px;margin:0;cursor:pointer}
-input[type=range]::-webkit-slider-runnable-track{height:2px;background:#5a564e;border-radius:var(--r-pill)}
-input[type=range]::-webkit-slider-thumb{appearance:none;width:10px;height:10px;border-radius:50%;background:var(--accent);margin-top:-4px}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--muted);border-radius:var(--r-pill)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:10px;height:10px;border-radius:50%;background:var(--accent-fill);margin-top:-4px}
 
 /* 레이아웃 */
 header{display:flex;align-items:center;gap:6px;padding:10px 16px;background:var(--bg)}
@@ -65,9 +66,9 @@ kbd{background:var(--ctl);border-radius:var(--r-xs);padding:0 5px;font:inherit;f
 /* 노드 목록 */
 #tree .node{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:var(--r-ctl);cursor:pointer;white-space:nowrap;overflow:hidden}
 #tree .node:hover{background:var(--ctl)}
-#tree .node.sel{background:var(--rowsel);color:#fff}
+#tree .node.sel{background:var(--rowsel);color:var(--text)}
 #tree .node.mesh{color:var(--dim)}
-#tree .dot{width:6px;height:6px;border-radius:50%;background:#5a564e;flex:none}
+#tree .dot{width:6px;height:6px;border-radius:50%;background:var(--muted);flex:none}
 #tree .node.haskeys .dot{background:var(--key)}
 #tree .badge{margin-left:auto;font-size:10.5px;color:var(--dim)}
 
@@ -93,27 +94,27 @@ footer{position:relative;height:var(--tl-h,160px);background:var(--panel);displa
 #toast.show{opacity:1}
 
 /* 스크롤바 */
-*{scrollbar-width:thin;scrollbar-color:#4a4740 transparent}
+*{scrollbar-width:thin;scrollbar-color:#c6bfae transparent}
 ::-webkit-scrollbar{width:8px;height:8px}
-::-webkit-scrollbar-thumb{background:#4a4740;border-radius:var(--r-pill)}
+::-webkit-scrollbar-thumb{background:#c6bfae;border-radius:var(--r-pill)}
 ::-webkit-scrollbar-track{background:transparent}
 button{white-space:nowrap}
 #left .row button,#right :is(#viewSec,#eyeSec,#jointSec) .row button{padding:5px 4px}
 
 /* 내보내기 다이얼로그 */
-dialog{background:var(--panel);color:var(--text);border:0;border-radius:var(--r-panel);padding:20px;width:340px;box-shadow:none;outline:1px solid rgba(255,255,255,.12)}
+dialog{background:var(--panel);color:var(--text);border:0;border-radius:var(--r-panel);padding:20px;width:340px;box-shadow:none;outline:1px solid rgba(60,48,25,.12)}
 dialog::backdrop{background:#0009}
 dialog .seg2{display:flex;gap:2px;background:var(--bg);padding:2px;border-radius:var(--r-box);margin-bottom:12px}
 dialog .seg2 label{flex:1;cursor:pointer}
 dialog .seg2 input{display:none}
 dialog .seg2 span{display:block;text-align:center;padding:6px 4px;border-radius:var(--r-ctl);font-size:12.5px;color:var(--dim)}
-dialog .seg2 input:checked+span{background:var(--accent);color:#231b0c;font-weight:600}
+dialog .seg2 input:checked+span{background:var(--accent-fill);color:#231b0c;font-weight:600}
 dialog .grid2{display:grid;grid-template-columns:56px 1fr;gap:8px;align-items:center;margin:14px 0}
 #mdInfo{font-size:12px}
 #mdStatus{min-height:18px;font-size:12px;margin-top:6px}
 progress{width:100%;height:3px;appearance:none;border:0;border-radius:var(--r-pill);overflow:hidden;background:var(--ctl);display:block}
 progress::-webkit-progress-bar{background:var(--ctl)}
-progress::-webkit-progress-value{background:var(--accent)}
+progress::-webkit-progress-value{background:var(--accent-fill)}
 
 /* 현재 장면 표시 */
 
@@ -132,10 +133,10 @@ main{display:contents}
 footer{grid-column:2/4;grid-row:3;margin:0;height:auto;min-height:0}
 
 /* 대비 보강: 면마다 1px 밝은 테두리로 경계를 또렷하게 */
-aside,footer,#viewWrap{box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
-button,select,input[type=number]{box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
-button:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
-h3{color:#c9c2b5}
+aside,footer,#viewWrap{box-shadow:inset 0 0 0 1px rgba(60,48,25,.07)}
+button,select,input[type=number]{box-shadow:inset 0 0 0 1px rgba(60,48,25,.07)}
+button:hover{box-shadow:inset 0 0 0 1px rgba(60,48,25,.16)}
+h3{color:var(--dim)}
 #tree .node.sel{box-shadow:inset 2px 0 0 var(--accent)}
 #transport{flex-wrap:nowrap;overflow:hidden}
 #transport .check{margin:0 4px}
@@ -230,9 +231,9 @@ body:not(.edit-open) #eyeSwipe{display:none}
 .clip-item:hover{background:var(--ctl);box-shadow:none}
 .clip-item.on{background:var(--rowsel);box-shadow:inset 2px 0 0 var(--accent)}
 .clip-item.on .no{color:var(--accent)}
-.clip-item.on .nm{color:#fff;font-weight:600}
+.clip-item.on .nm{color:var(--text);font-weight:600}
 .clip-item.on .du{color:var(--accent)}
-#clipList .grp{margin:12px 0 4px;padding:0 10px;font-size:12px;letter-spacing:.08em;color:#c9c2b5}
+#clipList .grp{margin:12px 0 4px;padding:0 10px;font-size:12px;letter-spacing:.08em;color:var(--dim)}
 
 /* 클립 이름 바꾸기 입력칸 */
 .clip-row input.rename{flex:1;min-width:0;margin:4px 6px;padding:5px 8px;font-size:13px;background:var(--bg);color:var(--text);box-shadow:inset 0 0 0 1px var(--accent)}
@@ -241,7 +242,7 @@ body:not(.edit-open) #eyeSwipe{display:none}
 /* 클립 도구 버튼: 2×2로 크고 읽기 쉽게 */
 #clipSec .tools{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:0}
 #clipSec .tools button{padding:8px 6px;font-size:12.5px;font-weight:500}
-#clipSec .tools #clipDel{color:#e7b4a6}
+#clipSec .tools #clipDel{color:#a63a26}
 
 /* 시나리오 창: 제목 줄을 누르면 아래로 접히고 펼쳐진다 */
 #clipSec{padding-top:6px}
@@ -257,9 +258,9 @@ body:not(.edit-open) #eyeSwipe{display:none}
 
 /* 토글 스위치: 둥근 트랙 안에 ON/OFF 글자와 동그란 손잡이. 켜지면 샴페인색으로 채워지고 손잡이가 오른쪽으로 간다. 안쪽 그늘/하이라이트로만 입체감을 낸다(바깥 그림자 없음). */
 input[type=checkbox]{
-  --sw-off:#2b2a27; --sw-off-text:#7b766c; --sw-on-a:#ead4a0; --sw-on-b:#cfb274; --sw-on-text:#6a5226;
+  --sw-off:#dcd6c8; --sw-off-text:#7b7466; --sw-on-a:#ead4a0; --sw-on-b:#cfb274; --sw-on-text:#6a5226;
   appearance:none;-webkit-appearance:none;position:relative;flex:none;width:46px;height:22px;margin:0;border-radius:999px;cursor:pointer;
-  background:var(--sw-off);box-shadow:inset 0 2px 4px rgba(0,0,0,.45),inset 0 -1px 0 rgba(255,255,255,.08);
+  background:var(--sw-off);box-shadow:inset 0 2px 3px rgba(60,45,20,.22),inset 0 -1px 0 rgba(255,255,255,.6);
   transition:background .2s;
 }
 input[type=checkbox]::after{                                   /* ON / OFF 글자 */
@@ -289,21 +290,21 @@ header .edit-switch{margin-right:4px;font-weight:600;color:var(--text)}
 /* ───────── 로봇 연결 패널 ───────── */
 #btnRobot{display:inline-flex;align-items:center;gap:7px}
 #btnRobot.on{background:var(--ctl-on)}
-.dot{width:8px;height:8px;border-radius:50%;background:#5a564e;display:inline-block;flex:none}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted);display:inline-block;flex:none}
 .dot[data-s="connecting"]{background:#e0a640;animation:rpblink 1s infinite}
 .dot[data-s="online"]{background:#8fbf7a}
 .dot[data-s="live"]{background:#4be29a;box-shadow:0 0 0 3px rgba(75,226,154,.25)}
 .dot[data-s="error"]{background:#e2624b}
 @keyframes rpblink{50%{opacity:.35}}
-button.danger{color:#ffb4a6;background:#3a1f1b}
-button.danger:hover{background:#4d2923;color:#fff}
+button.danger{color:#9c2f1c;background:#f8ddd7}
+button.danger:hover{background:#f2c9c0;color:#7c2010}
 #robotStop{font-weight:700}
-#robotPanel{position:fixed;top:56px;left:12px;width:350px;max-height:calc(100vh - 68px);z-index:40;display:flex;flex-direction:column;background:var(--panel);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 12px 40px rgba(0,0,0,.55)}
+#robotPanel{position:fixed;top:56px;left:12px;width:350px;max-height:calc(100vh - 68px);z-index:40;display:flex;flex-direction:column;background:var(--panel);box-shadow:inset 0 0 0 1px rgba(60,48,25,.1),0 12px 40px rgba(60,45,20,.18)}
 #robotPanel[hidden]{display:none}
 .rp-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
 .rp-head strong{font-size:14px}
 .rp-state{flex:1;font-size:12px;color:var(--dim)}
-.rp-state[data-s="live"]{color:#4be29a}.rp-state[data-s="online"]{color:#8fbf7a}.rp-state[data-s="error"]{color:#e2624b}.rp-state[data-s="connecting"]{color:#e0a640}
+.rp-state[data-s="live"]{color:#157a4b}.rp-state[data-s="online"]{color:#4a7a36}.rp-state[data-s="error"]{color:#b3382a}.rp-state[data-s="connecting"]{color:#8a5d0c}
 .rp-head button{padding:2px 8px}
 .rp-body{overflow:auto;padding:4px 14px 14px}
 .rp-body section{padding:12px 0;border-bottom:1px solid var(--line)}
@@ -319,15 +320,15 @@ button.danger:hover{background:#4d2923;color:#fff}
 .rp-ok{margin-top:10px;font-size:12px;color:var(--text);align-items:flex-start;line-height:1.4}
 .rp-scenes,.rp-chips{display:flex;flex-wrap:wrap;gap:4px}
 .rp-scenes .chip,.rp-chips .chip{padding:6px 10px;font-size:12px}
-#rpTorqueOff.armed{background:#5a2a22;color:#fff}
+#rpTorqueOff.armed{background:#b3382a;color:#fff}
 #robotPanel button:disabled,#robotPanel input:disabled{opacity:.4;cursor:not-allowed}
 .rp-status{max-height:150px;overflow:auto;font-size:11.5px}
-.rp-status .kv{display:flex;justify-content:space-between;gap:10px;padding:2px 0;border-bottom:1px dashed rgba(255,255,255,.06)}
+.rp-status .kv{display:flex;justify-content:space-between;gap:10px;padding:2px 0;border-bottom:1px dashed var(--line)}
 .rp-status .k{color:var(--dim)}.rp-status .v{color:var(--text);font-variant-numeric:tabular-nums;text-align:right}
 .rp-log{max-height:130px;overflow:auto;font-size:11.5px;font-family:ui-monospace,Menlo,monospace}
 .rp-line{display:flex;gap:8px;padding:1px 0}
-.rp-line .t{color:#6f6a60;flex:none}
-.rp-line.out .m{color:#efd9ae}.rp-line.in .m{color:#9fd8b4}.rp-line.err .m{color:#ff9e8d}.rp-line.sys .m{color:var(--dim)}
+.rp-line .t{color:#8a8477;flex:none}
+.rp-line.out .m{color:var(--accent)}.rp-line.in .m{color:#1f7a4d}.rp-line.err .m{color:#b3382a}.rp-line.sys .m{color:var(--dim)}
 
 /* 동작 목록 ↔ 로봇 씬 */
 .clip-row{display:flex;align-items:stretch;gap:2px}
@@ -338,7 +339,7 @@ button.rb.ed{color:var(--dim);width:26px;font-size:13px;opacity:0}
 button.rb.ed:hover{opacity:1;color:var(--accent)}
 button.rb{width:30px;padding:0;background:transparent;color:var(--accent);font-size:13px;opacity:.7}
 button.rb:hover{background:var(--ctl);opacity:1}
-button.rb.run,.rbc.run{background:var(--accent);color:#231b0c;opacity:1}
+button.rb.run,.rbc.run{background:var(--accent-fill);color:#231b0c;opacity:1}
 .rb-block{margin:2px 0 8px 22px;padding:6px 0 6px 10px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
 .rb-hint{font-size:11.5px;color:var(--dim);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .rb-row{display:grid;grid-template-columns:44px 1fr;gap:6px;align-items:start}
@@ -355,7 +356,7 @@ button.rb.run,.rbc.run{background:var(--accent);color:#231b0c;opacity:1}
 #rpExpReport .kv{gap:14px}
 .rp-row select{width:100%;min-width:0;padding:6px 8px;background:var(--bg);color:var(--text);box-shadow:inset 0 0 0 1px var(--line);font-size:12px}
 
-#robotSync.on{background:var(--accent);color:#231b0c;font-weight:600}
+#robotSync.on{background:var(--accent-fill);color:#231b0c;font-weight:600}
 
 /* 눈 만들기(오른쪽 패널): 눈 그림을 끌어서 왼쪽·오른쪽 눈 칸에 넣는다 */
 #btnEyeMaker.on{background:rgba(255,255,255,.95);color:#1f1a12;font-weight:700}
@@ -406,14 +407,14 @@ button.rb.run,.rbc.run{background:var(--accent);color:#231b0c;opacity:1}
 #holdMsg{font-size:12px;color:var(--g-dim)}
 
 /* ── 뷰포트는 3D 화면만 두고, 버튼은 모두 오른쪽 패널로 ── */
-#sceneTag{display:block;margin:0 0 6px;padding:10px 12px 12px;background:var(--panel);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+#sceneTag{display:block;margin:0 0 6px;padding:10px 12px 12px;background:var(--panel);box-shadow:inset 0 0 0 1px rgba(60,48,25,.07)}
 #sceneTag[hidden]{display:none}
 #sceneChips{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px}
 #sceneChips .chip{height:28px;padding:0 12px;font-size:13px;font-weight:600;color:var(--dim);border-radius:999px;background:transparent;box-shadow:none}
 #sceneChips .chip.num{width:28px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
 #sceneChips .chip:hover{background:var(--ctl);color:var(--text);box-shadow:none}
-#sceneChips .chip.cur:not(.on){color:var(--text);box-shadow:inset 0 0 0 1.5px rgba(239,217,174,.55)}
-#sceneChips .chip.on,#sceneChips .chip.all.on{background:var(--accent);color:#231b0c;box-shadow:none}
+#sceneChips .chip.cur:not(.on){color:var(--text);box-shadow:inset 0 0 0 1.5px rgba(138,99,24,.55)}
+#sceneChips .chip.on,#sceneChips .chip.all.on{background:var(--accent-fill);color:#231b0c;box-shadow:none}
 #sceneChips .chip.all{margin-right:8px;padding:0 14px;background:var(--ctl);color:var(--text)}
 #sceneChips .chip.all::after{background:var(--line)}
 #sceneTag .desc{margin-top:8px;padding:0 2px;font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--text);min-height:22px}
@@ -425,11 +426,11 @@ button.rb.run,.rbc.run{background:var(--accent);color:#231b0c;opacity:1}
 .vt-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .vt-row .seg{display:flex;gap:2px}
 .vt-row button{padding:5px 10px;font-size:12px}
-.vt-row .seg button.on{background:var(--accent);color:#231b0c;font-weight:600}
+.vt-row .seg button.on{background:var(--accent-fill);color:#231b0c;font-weight:600}
 .vt-row select{width:auto;max-width:130px}
 .vt-sw{gap:4px 14px}
 .vt-sw .check,.vt-row .check{margin:0;padding:2px 0;font-size:12px}
-#btnEyeMaker.on{background:var(--accent);color:#231b0c;font-weight:600}
+#btnEyeMaker.on{background:var(--accent-fill);color:#231b0c;font-weight:600}
 .vt-row .opac{margin-left:auto}
 .vt-row .opac input[type=range]{width:90px}
 
@@ -483,7 +484,7 @@ button.rb.run,.rbc.run{background:var(--accent);color:#231b0c;opacity:1}
 #headTorqueOff{flex:1;background:#b3382a;color:#fff;font-weight:600;box-shadow:none}
 #headTorqueOff:hover:not(:disabled){background:#cc4332}
 #headTorqueOff.armed{background:#e04a37;animation:torquePulse .8s ease-in-out infinite alternate}
-#headTorqueOff:disabled{background:#4a2823;color:#a88a85}
+#headTorqueOff:disabled{background:#ecd5d0;color:#96706a}
 @keyframes torquePulse{from{box-shadow:0 0 0 0 rgba(224,74,55,.0)}to{box-shadow:0 0 0 3px rgba(224,74,55,.45)}}
 
 /* 토크가 꺼져 있을 때는 같은 버튼이 눈에 띄는 노란색 "켜기" 버튼이 된다 */
@@ -498,7 +499,7 @@ button.rb.run,.rbc.run{background:var(--accent);color:#231b0c;opacity:1}
 #fileMenu>summary{list-style:none;cursor:pointer;padding:6px 12px;border-radius:var(--r-ctl);background:var(--ctl);color:var(--text);font-weight:600;user-select:none;white-space:nowrap}
 #fileMenu>summary::-webkit-details-marker{display:none}
 #fileMenu>summary:hover,#fileMenu[open]>summary{background:var(--ctl-hover)}
-#fileMenu .menu-pop{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;gap:2px;min-width:180px;padding:6px;background:var(--panel);box-shadow:0 8px 24px rgba(0,0,0,.45),inset 0 0 0 1px var(--line)}
+#fileMenu .menu-pop{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;gap:2px;min-width:180px;padding:6px;background:var(--panel);box-shadow:0 8px 24px rgba(60,45,20,.16),inset 0 0 0 1px var(--line)}
 #fileMenu .menu-pop button{text-align:left;width:100%;background:transparent;box-shadow:none;padding:8px 10px}
 #fileMenu .menu-pop button:hover{background:var(--ctl-hover)}
 #fileMenu .menu-pop hr{border:0;border-top:1px solid var(--line);margin:4px 2px}
@@ -535,8 +536,8 @@ button.rb.run,.rbc.run{background:var(--accent);color:#231b0c;opacity:1}
 
 /* 타임라인 높이 조절 손잡이: 아래 패널의 윗가장자리를 위아래로 끈다 */
 #tlResize{position:absolute;left:0;right:0;top:0;height:14px;z-index:6;cursor:ns-resize;touch-action:none;display:flex;align-items:center;justify-content:center}
-#tlResize i{display:block;width:44px;height:4px;border-radius:2px;background:#5a564c;transition:background .15s}
-#tlResize:hover i,#tlResize.drag i{background:var(--accent)}
+#tlResize i{display:block;width:44px;height:4px;border-radius:2px;background:var(--muted);transition:background .15s}
+#tlResize:hover i,#tlResize.drag i{background:var(--accent-fill)}
 
 /* 타임라인을 위로 늘려 패널이 낮아지면(내용이 안 들어가면) body.tight 가 붙어 여백·간격을 줄여서 칸에 맞춘다 (JS fitPanels) */
 body.tight #left>section,body.tight #right>section{padding-top:2px;padding-bottom:6px}
@@ -554,7 +555,7 @@ body.tight #clipList .grp{margin:6px 0 2px}
 body.tight .vt-sw .check{margin-top:0}
 
 /* 센서 감지 표시: 동작 목록 아래. 감지 중인 센서는 금색으로 켜지고 값이 나온다 */
-#sensorBar{margin:10px 10px 4px;padding:8px 10px;border-radius:var(--r-ctl);background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--line)}
+#sensorBar{margin:10px 10px 4px;padding:8px 10px;border-radius:var(--r-ctl);background:rgba(0,0,0,.02);box-shadow:inset 0 0 0 1px var(--line)}
 #sensorBar .sb-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;font-size:11px;letter-spacing:.08em;color:var(--dim)}
 #sensorBar .sb-note{letter-spacing:0;font-size:11px}
 #sensorBar .sb-row{display:flex;flex-direction:column;gap:4px}
@@ -562,7 +563,7 @@ body.tight .vt-sw .check{margin-top:0}
 #sensorBar .sb-pill i{flex:none;width:9px;height:9px;border-radius:50%;background:#55514a}
 #sensorBar .sb-pill b{font-size:12px;font-weight:600;white-space:nowrap}
 #sensorBar .sb-pill small{margin-left:auto;font-size:11px;white-space:nowrap}
-#sensorBar .sb-pill.on{background:var(--accent);color:#2a2008}
+#sensorBar .sb-pill.on{background:var(--accent-fill);color:#2a2008}
 #sensorBar .sb-pill.on i{background:#2a2008;animation:sbPulse .6s ease-in-out infinite alternate}
 #sensorBar.off .sb-pill{opacity:.55}
 @keyframes sbPulse{from{transform:scale(.7)}to{transform:scale(1.15)}}
@@ -572,7 +573,7 @@ body.tight #sensorBar{margin:4px 10px 2px;padding:5px 8px}
 #sensorBar .sb-ref{font-size:11px;font-weight:700;color:#ff5a4d;margin:-2px 0 6px}
 
 /* 시나리오 아래에 펼쳐지는 단계 동작(하위항목) */
-.clip-row.sub{margin-left:20px;border-left:1px solid #3a3630}
+.clip-row.sub{margin-left:20px;border-left:1px solid var(--line)}
 .clip-row.sub .clip-item{padding:7px 8px}
 .clip-row.sub .clip-item .nm{font-size:13.5px;font-weight:400}
 .clip-row.sub .clip-item .no{font-size:12.5px;font-weight:600}
@@ -584,7 +585,7 @@ button.rb.fold{opacity:.8;width:26px}
 #editTools{display:none !important}
 #clipList .cat{border-radius:var(--r-ctl);padding-bottom:2px}
 #clipList .cat.over{background:var(--rowsel);box-shadow:inset 0 0 0 1px var(--accent)}
-#clipList .cat-empty{margin:2px 10px 6px 18px;padding:8px;font-size:12px;color:var(--dim);border:1px dashed #4a463e;border-radius:var(--r-ctl);text-align:center}
+#clipList .cat-empty{margin:2px 10px 6px 18px;padding:8px;font-size:12px;color:var(--dim);border:1px dashed var(--muted);border-radius:var(--r-ctl);text-align:center}
 #clipList .clip-row[draggable=true]{cursor:grab}
 #clipList .clip-row.dragging{opacity:.4}
 
@@ -594,7 +595,7 @@ button.rb.fold{opacity:.8;width:26px}
 .eye-pick{display:inline-flex;align-items:center;justify-content:center;width:32px;height:24px;border-radius:5px;background:#0b0b0e;box-shadow:inset 0 0 0 1px #3a3630;cursor:pointer}
 .eye-pick canvas{width:24px;height:24px}
 .eye-pick:hover{box-shadow:inset 0 0 0 1px var(--accent)}
-.eye-picker{position:fixed;z-index:1000;width:300px;max-width:calc(100vw - 16px);padding:10px;background:var(--panel, #1b1a17);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.55),inset 0 0 0 1px #3a3630}
+.eye-picker{position:fixed;z-index:1000;width:300px;max-width:calc(100vw - 16px);padding:10px;background:var(--panel, #1b1a17);border-radius:10px;box-shadow:0 8px 28px rgba(60,45,20,.18),inset 0 0 0 1px #3a3630}
 .eye-picker .ep-t{font-size:11px;color:var(--dim);margin-bottom:8px}
 .eye-picker .ep-g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .eye-picker .ep-i{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;background:#0f0f12;border-radius:8px;box-shadow:inset 0 0 0 1px #2d2a25}
@@ -611,12 +612,12 @@ button.rb.reset-eyes:hover{opacity:1}
 
 /* 로봇 자세 버튼(앉기·머리 들기·머리 숙이기)은 맨 위 줄, 로봇 동기 버튼 옆에 둔다 */
 .hdr-pose{display:inline-flex;gap:6px;align-items:center}
-.hdr-pose button{background:var(--accent);color:#231b0c;font-weight:600}
+.hdr-pose button{background:var(--accent-fill);color:#231b0c;font-weight:600}
 .hdr-pose button:hover{filter:brightness(1.08)}
 .hdr-pose button:active{filter:brightness(.94)}
 
 /* 타임라인 완전 접기: 접으면 맨 아래에 펼치기 막대만 남는다 */
-#tlFold{flex:none;z-index:7;margin-left:4px;padding:5px 10px;font-size:12px;background:#1e1d1a;color:var(--dim);border-radius:6px;box-shadow:inset 0 0 0 1px #3a3630}
+#tlFold{flex:none;z-index:7;margin-left:4px;padding:5px 10px;font-size:12px;background:var(--ctl);color:var(--dim);border-radius:6px;box-shadow:inset 0 0 0 1px #3a3630}
 #tlFold:hover{color:var(--accent)}
 body.tl-collapsed{grid-template-rows:auto minmax(0,1fr) 32px}
 body.tl-collapsed footer #tl,body.tl-collapsed footer #tlResize{display:none}
@@ -639,7 +640,7 @@ body.tl-collapsed #tlFold{margin-left:0;color:var(--accent)}
 #viewWrap #sensorBar .sb-head{color:#6b6149}
 #viewWrap #sensorBar .sb-pill{background:#ece5cf;color:#554c3c}
 #viewWrap #sensorBar .sb-pill i{background:#b9ae93}
-#viewWrap #sensorBar .sb-pill.on{background:var(--accent);color:#2a2008}
+#viewWrap #sensorBar .sb-pill.on{background:var(--accent-fill);color:#2a2008}
 #viewWrap #sensorBar .sb-pill.on i{background:#2a2008}
 #viewWrap #sensorBar.off .sb-pill{opacity:.8}
 #viewWrap #sensorBar{transform-origin:0 0}
@@ -668,17 +669,17 @@ footer{container-type:inline-size}
 /* 헤더 메모장: [메모장] 버튼으로 열고 닫는 창. 메모가 있으면 버튼에 금색 점이 붙는다 */
 #memoBox{position:relative;flex:none;margin-left:14px}
 #memoBtn{font-weight:600}
-#memoBtn.has:not(.on)::after{content:"";display:inline-block;width:6px;height:6px;margin-left:7px;border-radius:50%;background:var(--accent);vertical-align:middle}
-#memoPop{position:absolute;top:calc(100% + 8px);left:0;z-index:61;width:min(440px,calc(100vw - 32px));display:flex;flex-direction:column;background:#1b1a17;border-radius:8px;box-shadow:inset 0 0 0 1px var(--accent),0 12px 32px rgba(0,0,0,.55)}
+#memoBtn.has:not(.on)::after{content:"";display:inline-block;width:6px;height:6px;margin-left:7px;border-radius:50%;background:var(--accent-fill);vertical-align:middle}
+#memoPop{position:absolute;top:calc(100% + 8px);left:0;z-index:61;width:min(440px,calc(100vw - 32px));display:flex;flex-direction:column;background:var(--panel);border-radius:8px;box-shadow:inset 0 0 0 1px var(--accent),0 12px 32px rgba(60,45,20,.18)}
 #memoPop[hidden]{display:none}
 #memo{display:block;width:100%;height:260px;min-height:120px;margin:0;padding:10px 12px;resize:vertical;border:0;background:transparent;color:var(--text);font:400 14px/1.55 var(--font);outline:none}
 #memo::placeholder{color:#8a8477}
-.memo-bar{display:flex;align-items:center;gap:8px;padding:6px 8px;border-top:1px solid #3a3630}
+.memo-bar{display:flex;align-items:center;gap:8px;padding:6px 8px;border-top:1px solid var(--line)}
 .memo-bar button{padding:4px 10px;font-size:12px}
 .memo-bar #memoState{flex:1;font-size:12px}
-.memo-bar #memoClear{color:#e7b4a6}
+.memo-bar #memoClear{color:#a63a26}
 .memo-bar #memoState.ok{animation:memoOk 1.6s ease-out}
-@keyframes memoOk{0%,50%{color:#8fbf7a;font-weight:600}100%{color:var(--dim);font-weight:400}}
+@keyframes memoOk{0%,50%{color:#3f7a2c;font-weight:600}100%{color:var(--dim);font-weight:400}}
 /* (좁을 때 '전체 보기'·확대 바를 숨기던 규칙은 없앴다: 이제 둘째 줄로 내려간다) */
 /* 표정 모음 아래 표정 줄: 번호 · 이름 · 눈 그림 · 기분. 지금 보이는 표정은 이름이 금색, 그 표정만 재생 중이면 줄 전체가 강조 */
 .clip-item.expr .du{font-size:12px;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -804,3 +805,61 @@ html.noview #situation:not(#vpActions #situation){display:none}
 /* 목록 맨 위 "시나리오" 글자: 위쪽 간격이 아래(첫 줄까지)보다 좁아 보여서 위를 띄워 위아래를 비슷하게 (장면 버튼 줄을 숨긴 뒤) */
 #clipList .grp:first-child{margin-top:4px}
 #clipList .grp{margin-bottom:10px}   /* 제목과 아래 줄(선택되면 칸이 칠해진다) 사이도 위쪽처럼 약 10px */
+
+/* 라이트 모드: 눈 그림 칸은 바탕을 밝게 하고, LED 화면(그림)만 어둡게 남긴다 */
+#eyeSwipe .es-i,.eye-picker .ep-i,.eye-picker .ep-reset{background:var(--row2);box-shadow:inset 0 0 0 1px var(--line)}
+#eyeSwipe .es-i.on,.eye-picker .ep-i.on{background:var(--rowsel);box-shadow:inset 0 0 0 1px var(--accent)}
+#eyeSwipe .es-i:hover,.eye-picker .ep-i:hover,.eye-picker .ep-reset:hover{box-shadow:inset 0 0 0 1px var(--accent)}
+#eyeSwipe .es-i canvas,.eye-picker .ep-i canvas{background:#0f0f12;border-radius:6px}
+.eye-picker{box-shadow:0 8px 28px rgba(60,45,20,.2),inset 0 0 0 1px var(--line)}
+
+/* 단계 줄: 초 표시를 빼서 눈 그림이 모두 같은 세로선에 오게 한다 (표정 모음 줄의 기분 글자는 그대로) */
+.clip-item.has-eye:not(.expr) .du{display:none}
+.clip-item.has-eye:not(.expr),.clip-row.sub .clip-item.has-eye:not(.expr){grid-template-columns:22px 1fr auto}
+/* 표정 모음 줄: 기분 글자를 눈 그림 앞으로 보내서 눈 그림이 오른쪽 같은 선에 오게 한다 */
+.clip-item.expr .du{order:1}
+.clip-item.expr .eye-pick{order:2}
+html:not(.touch) .clip-row .clip-item.expr{margin-right:56px}   /* 단계 줄의 ✎ × 버튼 자리만큼 비워 눈 그림 세로선을 맞춘다 */
+
+/* ───── 뷰포트 아래 카드 (고정 배치): 작고 납작하게. 센서는 감지하면 불만 들어온다 ───── */
+html:not(.noview) #viewDock{flex-direction:column;flex-wrap:nowrap;justify-content:flex-end;align-items:center;gap:6px;padding:10px}
+html:not(.noview) #viewWrap #sensorBar,html:not(.noview) #viewDock #vpActions{
+  width:100%;max-width:420px;margin:0;align-self:center;border-radius:12px;
+  background:rgba(255,253,249,.9);box-shadow:inset 0 0 0 1px rgba(60,48,25,.1)}
+
+html:not(.noview) #viewWrap #sensorBar{padding:7px 8px}
+#viewWrap #sensorBar .sb-head{display:none}
+html:not(.noview) #viewWrap #sensorBar .sb-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+html:not(.noview) #viewWrap #sensorBar .sb-pill{flex-direction:column;gap:4px;min-width:0;padding:0;background:none;cursor:default;opacity:1}
+html:not(.noview) #viewWrap #sensorBar .sb-pill i{width:9px;height:9px;border-radius:50%;background:#cfc8b8;animation:none;transition:background .15s,box-shadow .15s}
+html:not(.noview) #viewWrap #sensorBar .sb-pill.on i{background:#ffa02e;box-shadow:0 0 0 3px rgba(255,160,46,.28),0 0 10px 3px rgba(255,160,46,.75)}
+html:not(.noview) #viewWrap #sensorBar .sb-pill b{font-size:10.5px;font-weight:500;color:var(--dim)}
+html:not(.noview) #viewWrap #sensorBar .sb-pill.on b{color:var(--text);font-weight:700}
+html:not(.noview) #viewWrap #sensorBar .sb-pill small{margin:0;font-size:9.5px}
+#viewWrap #sensorBar .sb-pill small:empty{display:none}
+
+/* 단계: 한 줄. 양옆은 이전·다음 화살표(이름은 마우스를 올리면 보인다), 가운데는 단계 번호와 지금 상황 */
+html:not(.noview) #viewDock #vpActions{display:grid;grid-template-columns:32px minmax(0,1fr) 32px;column-gap:8px;row-gap:1px;align-items:center;padding:6px}
+html:not(.noview) #viewDock #vpActions[hidden]{display:none}
+html:not(.noview) #vpActions .vp-nav{display:contents}
+html:not(.noview) #vpActions .vp-step{grid-column:2;grid-row:1;font-size:10.5px;line-height:1.2;color:var(--dim)}
+html:not(.noview) #viewDock #vpActions #situation{grid-column:2;grid-row:2;font-size:13.5px;line-height:1.3}
+html:not(.noview) #viewDock #vpActions .vp-nav button{grid-row:1/3;width:32px;height:32px;min-width:0;min-height:0;padding:0;justify-content:center;gap:0;border-radius:8px;font-size:10px;background:transparent;box-shadow:none;color:var(--dim)}
+html:not(.noview) #viewDock #vpActions .vp-nav button:hover{background:var(--ctl);color:var(--text)}
+html:not(.noview) #viewDock #vpActions .vp-nav button span{display:none}
+html:not(.noview) #viewDock #vpActions #vpPrev{grid-column:1}
+html:not(.noview) #viewDock #vpActions #vpNext{grid-column:3}
+
+/* 센서와 단계를 한 장의 카드로: 위는 단계, 아래 가는 선 밑에 센서 불 한 줄 */
+#sensorBar #sbTouch1::before,#sensorBar #sbArm::before{content:"터치";margin-right:4px;font-size:10px;color:var(--muted);white-space:nowrap}
+#sensorBar #sbArm::before{content:"거리"}
+html:not(.noview) #viewDock{gap:0}
+html:not(.noview) #viewDock #vpActions{order:1;border-radius:14px 14px 0 0;box-shadow:none;background:rgba(255,253,249,.94);padding:8px 8px 6px}
+html:not(.noview) #viewWrap #sensorBar{order:2;border-radius:0 0 14px 14px;background:rgba(255,253,249,.94);box-shadow:inset 0 1px 0 var(--line);padding:7px 14px}
+html:not(.noview) #viewWrap #sensorBar .sb-row{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:4px 14px}
+html:not(.noview) #viewWrap #sensorBar .sb-pill{flex:0 0 auto;flex-direction:row;align-items:center;gap:5px}
+html:not(.noview) #viewWrap #sensorBar .sb-pill i{width:7px;height:7px}
+html:not(.noview) #viewWrap #sensorBar .sb-pill b{font-size:11px}
+html:not(.noview) #viewWrap #sensorBar #sbArm{margin-left:10px}
+html:not(.noview) #viewWrap #sensorBar #sbTouch1 small,html:not(.noview) #viewWrap #sensorBar #sbTouch2 small,html:not(.noview) #viewWrap #sensorBar #sbTouch3 small{display:none}
+html:not(.noview) #viewDock:has(#vpActions[hidden]) #sensorBar{border-radius:14px;box-shadow:none}
